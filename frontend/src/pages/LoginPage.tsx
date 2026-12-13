@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket, Music, Trophy, Theater } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { CinematicHero } from '../components/CinematicHero';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -27,41 +27,12 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-screen bg-[#F5F5F7] lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-gradient-to-br from-[#141418] via-[#2B1228] to-[#581434] p-12 text-white lg:flex">
-        <div className="flex items-center gap-2.5 text-xl font-extrabold">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F84464]">
-            <Ticket className="h-5 w-5" />
-          </span>
-          StagePass
-        </div>
-
-        <div className="max-w-md space-y-6">
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
-            Your front-row pass to concerts, theatre, sports &amp; summits.
-          </h1>
-          <div className="grid grid-cols-3 gap-3 text-xs text-zinc-300">
-            <div className="rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
-              <Music className="mb-2 h-5 w-5 text-[#FF7B93]" />
-              Live Concerts
-            </div>
-            <div className="rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
-              <Trophy className="mb-2 h-5 w-5 text-[#FF7B93]" />
-              Stadium Sports
-            </div>
-            <div className="rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
-              <Theater className="mb-2 h-5 w-5 text-[#FF7B93]" />
-              Plays &amp; Comedy
-            </div>
-          </div>
-        </div>
-
-        <p className="text-xs text-zinc-400">Instant e-tickets · Atomic seat reservations</p>
-      </div>
+      <CinematicHero />
 
       <div className="flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl">
           <div className="mb-6">
-            <h2 className="text-2xl font-extrabold text-zinc-900">Sign in to StagePass</h2>
+            <h2 className="text-2xl font-extrabold text-zinc-900">Sign in to Avenue</h2>
             <p className="mt-1 text-sm text-zinc-500">Enter your credentials to book tickets</p>
           </div>
 
@@ -112,7 +83,7 @@ export function LoginPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-zinc-500">
-            New to StagePass?{' '}
+            New to Avenue?{' '}
             <Link to="/register" className="font-semibold text-[#F84464] hover:underline">
               Create an account
             </Link>

@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { AvenueLogo } from '../components/AvenueLogo';
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -30,11 +30,11 @@ export function RegisterPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#F5F5F7] px-4 py-12">
       <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F84464] text-white shadow-md shadow-[#F84464]/30">
-            <Ticket className="h-6 w-6" />
+          <div className="mb-3">
+            <AvenueLogo variant="dark" />
           </div>
-          <h1 className="text-2xl font-extrabold text-zinc-900">Join StagePass</h1>
-          <p className="mt-1 text-sm text-zinc-500">Book concerts, conferences, sports, and theatre</p>
+          <h1 className="text-2xl font-extrabold text-zinc-900">Join Avenue</h1>
+          <p className="mt-1 text-sm text-zinc-500">Life happens out there.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

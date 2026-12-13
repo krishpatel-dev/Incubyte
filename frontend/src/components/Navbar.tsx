@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Ticket, Compass, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { AvenueLogo } from './AvenueLogo';
 
 export function Navbar() {
   const { user, isAdmin, logout } = useAuth();
@@ -19,13 +20,8 @@ export function Navbar() {
     <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-zinc-900">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F84464] text-white shadow-sm shadow-[#F84464]/30">
-              <Ticket className="h-5 w-5" />
-            </span>
-            <span>
-              Stage<span className="text-[#F84464]">Pass</span>
-            </span>
+          <Link to="/" className="flex items-center">
+            <AvenueLogo variant="dark" showTagline />
           </Link>
 
           <nav className="flex items-center gap-1.5">

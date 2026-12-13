@@ -1,4 +1,4 @@
-# StagePass — Event Ticket Booking System
+# Avenue — Life happens out there.
 
 A full-stack Event Ticket Booking System built with **Node.js, TypeScript, Express, Prisma, PostgreSQL, React, and Tailwind CSS**, engineered using **Test-Driven Development (Red → Green → Refactor)** and **SOLID** principles.
 

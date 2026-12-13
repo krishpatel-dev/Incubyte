@@ -1,1 +1,142 @@
 @import "tailwindcss";
+
+@keyframes avenue-ken-burns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-1.8%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes avenue-scene-sports {
+  0%, 28% {
+    opacity: 0;
+    transform: scale(1.06) translate3d(1%, 0%, 0);
+  }
+  38%, 54% {
+    opacity: 0.48;
+    transform: scale(1.12) translate3d(-1%, -0.8%, 0);
+  }
+  64%, 100% {
+    opacity: 0;
+    transform: scale(1.06) translate3d(1%, 0%, 0);
+  }
+}
+
+@keyframes avenue-scene-theatre {
+  0%, 58% {
+    opacity: 0;
+    transform: scale(1.08) translate3d(-1%, 0%, 0);
+  }
+  68%, 84% {
+    opacity: 0.45;
+    transform: scale(1.14) translate3d(1%, -0.8%, 0);
+  }
+  94%, 100% {
+    opacity: 0;
+    transform: scale(1.08) translate3d(-1%, 0%, 0);
+  }
+}
+
+@keyframes avenue-beam-left {
+  0%, 100% {
+    transform: rotate(-18deg) translate3d(-6%, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: rotate(12deg) translate3d(8%, 0, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes avenue-beam-right {
+  0%, 100% {
+    transform: rotate(20deg) translate3d(6%, 0, 0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: rotate(-14deg) translate3d(-8%, 0, 0);
+    opacity: 0.68;
+  }
+}
+
+@keyframes avenue-smoke {
+  0%, 100% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(4%, -2%, 0) scale(1.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes avenue-particle {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(10px, -68px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-avenue-ken-burns {
+  animation: avenue-ken-burns 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-avenue-sports {
+  animation: avenue-scene-sports 12s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.animate-avenue-theatre {
+  animation: avenue-scene-theatre 12s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.animate-avenue-beam-left {
+  animation: avenue-beam-left 9s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.animate-avenue-beam-right {
+  animation: avenue-beam-right 10.5s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.animate-avenue-smoke {
+  animation: avenue-smoke 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-avenue-particle {
+  animation: avenue-particle 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-avenue-ken-burns,
+  .animate-avenue-sports,
+  .animate-avenue-theatre,
+  .animate-avenue-beam-left,
+  .animate-avenue-beam-right,
+  .animate-avenue-smoke,
+  .animate-avenue-particle {
+    animation: none !important;
+  }
+}
