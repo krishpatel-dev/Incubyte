@@ -19,7 +19,7 @@ export function AvenueLogo({ variant = 'dark', showTagline = false }: AvenueLogo
         <defs>
           <linearGradient id="avenue-emblem-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#F84464" />
-            <stop offset="100%" stopColor="#C026D3" />
+            <stop offset="100%" stopColor="#BE123C" />
           </linearGradient>
         </defs>
         <rect width="40" height="40" rx="12" fill="url(#avenue-emblem-grad)" />
