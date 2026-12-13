@@ -51,7 +51,7 @@ export function EventCard({
               e.currentTarget.src = fallback;
             }
           }}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
         />
 
         {/* Subtle top-to-bottom vignette for legibility */}

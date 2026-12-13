@@ -9,7 +9,7 @@ function normalizeCategory(category: string): (typeof VALID_CATEGORIES)[number] 
 
 /** Returns the unique vertical poster path for each seeded event. */
 export function getEventPosterUrl(_category: string, eventCode: string): string {
-  return `/posters/${encodeURIComponent(eventCode.trim())}.svg`;
+  return `/posters/${encodeURIComponent(eventCode.trim())}.jpg`;
 }
 
 /** Fallback banner artwork for newly created custom events. */
