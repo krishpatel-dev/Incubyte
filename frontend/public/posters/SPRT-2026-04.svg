@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg-31" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#240046"/>
+      <stop offset="55%" stop-color="#5A189A"/>
+      <stop offset="100%" stop-color="#240046"/>
+    </linearGradient>
+    <radialGradient id="spot-31" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FF6D00" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#E0AAFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#240046" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-31" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#bg-31)"/>
+  <circle cx="283" cy="211" r="140" fill="url(#spot-31)"/>
+  
+        <polygon points="40,260 160,90 240,90 360,260" fill="#E0AAFF" fill-opacity="0.22"/>
+        <circle cx="200" cy="150" r="65" fill="none" stroke="#FF6D00" stroke-width="3" stroke-opacity="0.55"/>
+        <path d="M165 150 L200 110 L235 150 L200 190 Z" fill="#FF6D00" fill-opacity="0.4"/>
+      
+  <rect width="400" height="600" fill="url(#fade-31)"/>
+
+  <!-- Subtle editorial framing line -->
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Accent bar -->
+  <rect x="28" y="279" width="44" height="4" rx="2" fill="#FF6D00"/>
+
+  <!-- Show Title -->
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Pro Kabaddi:</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Gujarat Giants</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">vs Puneri Paltan</text>
+
+  <!-- City / Edition Tag -->
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FF6D00" letter-spacing="1.5">AHMEDABAD</text>
+</svg>

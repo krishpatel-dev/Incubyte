@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg-47" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#240046"/>
+      <stop offset="55%" stop-color="#5A189A"/>
+      <stop offset="100%" stop-color="#240046"/>
+    </linearGradient>
+    <radialGradient id="spot-47" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FF6D00" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#E0AAFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#240046" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-47" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#bg-47)"/>
+  <circle cx="171" cy="147" r="140" fill="url(#spot-47)"/>
+  
+    <circle cx="130" cy="150" r="70" fill="#5A189A" fill-opacity="0.45"/>
+    <circle cx="260" cy="180" r="85" fill="#E0AAFF" fill-opacity="0.3"/>
+    <line x1="40" y1="250" x2="360" y2="90" stroke="#FF6D00" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <rect width="400" height="600" fill="url(#fade-47)"/>
+
+  <!-- Subtle editorial framing line -->
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Accent bar -->
+  <rect x="28" y="293" width="44" height="4" rx="2" fill="#FF6D00"/>
+
+  <!-- Show Title -->
+  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Cybersecurity &amp;</text>
+    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">AppSec Conclave</text>
+
+  <!-- City / Edition Tag -->
+  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FF6D00" letter-spacing="1.5">CHENNAI</text>
+</svg>

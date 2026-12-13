@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg-8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091E3A"/>
+      <stop offset="55%" stop-color="#2F80ED"/>
+      <stop offset="100%" stop-color="#091E3A"/>
+    </linearGradient>
+    <radialGradient id="spot-8" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#56CCF2" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#091E3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-8" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#bg-8)"/>
+  <circle cx="264" cy="198" r="140" fill="url(#spot-8)"/>
+  
+      <path d="M0 240 Q100 150 200 220 T400 180 L400 320 L0 320 Z" fill="#2F80ED" fill-opacity="0.45"/>
+      <path d="M0 270 Q130 190 250 250 T400 210 L400 340 L0 340 Z" fill="#56CCF2" fill-opacity="0.3"/>
+      <circle cx="290" cy="120" r="55" fill="#FFFFFF" fill-opacity="0.25"/>
+    
+  <rect width="400" height="600" fill="url(#fade-8)"/>
+
+  <!-- Subtle editorial framing line -->
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Accent bar -->
+  <rect x="28" y="293" width="44" height="4" rx="2" fill="#FFFFFF"/>
+
+  <!-- Show Title -->
+  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Anuv Jain:</text>
+    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Guldasta Live</text>
+
+  <!-- City / Edition Tag -->
+  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="1.5">HYDERABAD</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg-44" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3C096C"/>
+      <stop offset="55%" stop-color="#7B2CBF"/>
+      <stop offset="100%" stop-color="#3C096C"/>
+    </linearGradient>
+    <radialGradient id="spot-44" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFD166" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#FF9E00" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#3C096C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-44" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#bg-44)"/>
+  <circle cx="252" cy="194" r="140" fill="url(#spot-44)"/>
+  
+    <circle cx="130" cy="150" r="70" fill="#7B2CBF" fill-opacity="0.45"/>
+    <circle cx="260" cy="180" r="85" fill="#FF9E00" fill-opacity="0.3"/>
+    <line x1="40" y1="250" x2="360" y2="90" stroke="#FFD166" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <rect width="400" height="600" fill="url(#fade-44)"/>
+
+  <!-- Subtle editorial framing line -->
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Accent bar -->
+  <rect x="28" y="279" width="44" height="4" rx="2" fill="#FFD166"/>
+
+  <!-- Show Title -->
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">FinTech &amp;</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Payments</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Builders Meet</text>
+
+  <!-- City / Edition Tag -->
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFD166" letter-spacing="1.5">NEW DELHI</text>
+</svg>

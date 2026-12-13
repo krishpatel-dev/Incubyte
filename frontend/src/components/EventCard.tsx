@@ -1,6 +1,6 @@
 import { Calendar, MapPin, Pencil, Trash2, PlusCircle } from 'lucide-react';
 import { EventItem } from '../types';
-import { getEventPosterUrl } from '../utils/poster';
+import { getEventPosterUrl, getFallbackPosterUrl } from '../utils/poster';
 
 interface EventCardProps {
   event: EventItem;
@@ -45,6 +45,12 @@ export function EventCard({
           src={posterUrl}
           alt={event.name}
           loading="lazy"
+          onError={(e) => {
+            const fallback = getFallbackPosterUrl(event.category);
+            if (!e.currentTarget.src.endsWith(fallback)) {
+              e.currentTarget.src = fallback;
+            }
+          }}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
 

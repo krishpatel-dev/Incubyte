@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A192F"/>
+      <stop offset="55%" stop-color="#00695C"/>
+      <stop offset="100%" stop-color="#0A192F"/>
+    </linearGradient>
+    <radialGradient id="spot-1" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#A7FFEB" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#00E5FF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0A192F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#bg-1)"/>
+  <circle cx="133" cy="121" r="140" fill="url(#spot-1)"/>
+  <rect x="55" y="200.5" width="12" height="59" rx="6" fill="#00E5FF" fill-opacity="0.45"/><rect x="82" y="182" width="12" height="96" rx="6" fill="#A7FFEB" fill-opacity="0.45"/><rect x="109" y="163.5" width="12" height="133" rx="6" fill="#00E5FF" fill-opacity="0.45"/><rect x="136" y="200" width="12" height="60" rx="6" fill="#A7FFEB" fill-opacity="0.45"/><rect x="163" y="181.5" width="12" height="97" rx="6" fill="#00E5FF" fill-opacity="0.45"/><rect x="190" y="163" width="12" height="134" rx="6" fill="#A7FFEB" fill-opacity="0.45"/><rect x="217" y="199.5" width="12" height="61" rx="6" fill="#00E5FF" fill-opacity="0.45"/><rect x="244" y="181" width="12" height="98" rx="6" fill="#A7FFEB" fill-opacity="0.45"/><rect x="271" y="162.5" width="12" height="135" rx="6" fill="#00E5FF" fill-opacity="0.45"/><rect x="298" y="199" width="12" height="62" rx="6" fill="#A7FFEB" fill-opacity="0.45"/><rect x="325" y="180.5" width="12" height="99" rx="6" fill="#00E5FF" fill-opacity="0.45"/>
+  <rect width="400" height="600" fill="url(#fade-1)"/>
+
+  <!-- Subtle editorial framing line -->
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Accent bar -->
+  <rect x="28" y="279" width="44" height="4" rx="2" fill="#A7FFEB"/>
+
+  <!-- Show Title -->
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Arijit Singh:</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Soulful Nights</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Tour</text>
+
+  <!-- City / Edition Tag -->
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#A7FFEB" letter-spacing="1.5">NAVI MUMBAI</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg-29" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#370617"/>
+      <stop offset="55%" stop-color="#9D0208"/>
+      <stop offset="100%" stop-color="#370617"/>
+    </linearGradient>
+    <radialGradient id="spot-29" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFBA08" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#F48C06" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#370617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-29" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="url(#bg-29)"/>
+  <circle cx="177" cy="149" r="140" fill="url(#spot-29)"/>
+  
+      <path d="M20 260 Q200 100 380 260" fill="none" stroke="#F48C06" stroke-width="4" stroke-opacity="0.55"/>
+      <path d="M50 280 Q200 140 350 280" fill="none" stroke="#FFBA08" stroke-width="2" stroke-opacity="0.45"/>
+      <circle cx="200" cy="140" r="45" fill="#F48C06" fill-opacity="0.35"/>
+    
+  <rect width="400" height="600" fill="url(#fade-29)"/>
+
+  <!-- Subtle editorial framing line -->
+  <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Accent bar -->
+  <rect x="28" y="279" width="44" height="4" rx="2" fill="#FFBA08"/>
+
+  <!-- Show Title -->
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Mumbai vs</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Bengaluru: Super</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Over Showdown</text>
+
+  <!-- City / Edition Tag -->
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFBA08" letter-spacing="1.5">MUMBAI</text>
+</svg>
