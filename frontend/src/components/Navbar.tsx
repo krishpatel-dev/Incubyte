@@ -32,10 +32,12 @@ export function Navbar() {
                 <Compass className="h-4 w-4" />
                 Discover
               </Link>
-              <Link to="/bookings" className={navLinkClass('/bookings')}>
-                <Ticket className="h-4 w-4" />
-                My Bookings
-              </Link>
+              {!isAdmin && (
+                <Link to="/bookings" className={navLinkClass('/bookings')}>
+                  <Ticket className="h-4 w-4" />
+                  My Bookings
+                </Link>
+              )}
             </nav>
           </div>
 

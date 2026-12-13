@@ -16,6 +16,7 @@ function mapPrismaEvent(record: {
   dateTime: Date;
   ticketPrice: Prisma.Decimal;
   seatsAvailable: number;
+  posterUrl: string | null;
   createdAt: Date;
   updatedAt: Date;
 }): EventEntity {
@@ -89,6 +90,7 @@ export class PrismaEventRepository implements IEventRepository {
         dateTime: data.dateTime,
         ticketPrice: data.ticketPrice,
         seatsAvailable: data.seatsAvailable,
+        posterUrl: data.posterUrl ?? null,
       },
     });
     return mapPrismaEvent(record);

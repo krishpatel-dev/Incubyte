@@ -38,6 +38,7 @@ model Event {
   dateTime       DateTime  @map("date_time")
   ticketPrice    Decimal   @map("ticket_price") @db.Decimal(10, 2)
   seatsAvailable Int       @map("seats_available")
+  posterUrl      String?   @map("poster_url")
   createdAt      DateTime  @default(now()) @map("created_at")
   updatedAt      DateTime  @updatedAt @map("updated_at")
   bookings       Booking[]

@@ -22,6 +22,7 @@ export interface EventItem {
   dateTime: string;
   ticketPrice: number;
   seatsAvailable: number;
+  posterUrl?: string | null;
 }
 
 export interface BookingItem {
@@ -57,4 +58,5 @@ export interface EventPayload {
   dateTime: string;
   ticketPrice: number;
   seatsAvailable: number;
+  posterUrl?: string | null;
 }

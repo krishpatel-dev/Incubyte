@@ -10,11 +10,16 @@ interface AddSeatsModalProps {
 
 export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps) {
   const [seats, setSeats] = useState(25);
+  const [confirmStep, setConfirmStep] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!confirmStep) {
+      setConfirmStep(true);
+      return;
+    }
     setError(null);
     setSubmitting(true);
     try {
@@ -22,6 +27,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to add seats');
+      setConfirmStep(false);
     } finally {
       setSubmitting(false);
     }
@@ -46,24 +52,31 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          <div>
-            <label htmlFor="seats-to-add" className="block text-sm font-medium text-zinc-700">
-              Seats to Add
-            </label>
-            <input
-              id="seats-to-add"
-              type="number"
-              min={1}
-              step={1}
-              required
-              value={seats || ''}
-              onChange={(e) => {
-                const parsed = parseInt(e.target.value, 10);
-                setSeats(Number.isNaN(parsed) ? 0 : parsed);
-              }}
-              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-zinc-900 focus:border-[#F84464] focus:outline-none"
-            />
-          </div>
+          {!confirmStep ? (
+            <div>
+              <label htmlFor="seats-to-add" className="block text-sm font-medium text-zinc-700">
+                Seats to Add (Current: {event.seatsAvailable})
+              </label>
+              <input
+                id="seats-to-add"
+                type="number"
+                min={1}
+                step={1}
+                required
+                value={seats || ''}
+                onChange={(e) => {
+                  const parsed = parseInt(e.target.value, 10);
+                  setSeats(Number.isNaN(parsed) ? 0 : parsed);
+                }}
+                className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-zinc-900 focus:border-[#F84464] focus:outline-none"
+              />
+            </div>
+          ) : (
+            <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-sm text-emerald-900">
+              Confirm adding <strong>+{seats}</strong> seat(s) to <strong>{event.name}</strong>? New total will be{' '}
+              <strong>{event.seatsAvailable + seats}</strong>.
+            </div>
+          )}
 
           {error && (
             <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
@@ -74,17 +87,17 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
           <div className="flex justify-end gap-3">
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50"
+              onClick={confirmStep ? () => setConfirmStep(false) : onClose}
+              className="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
             >
-              Cancel
+              {confirmStep ? 'Back' : 'Cancel'}
             </button>
             <button
               type="submit"
               disabled={submitting || seats < 1}
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="rounded-xl border border-emerald-700 bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
-              {submitting ? 'Adding...' : 'Add Seats'}
+              {submitting ? 'Adding...' : confirmStep ? 'Confirm Add Seats' : 'Continue'}
             </button>
           </div>
         </form>

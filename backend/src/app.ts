@@ -29,7 +29,7 @@ export function createApp(deps: AppDependencies): Express {
 
   app.use(helmet());
   app.use(cors({ origin: deps.corsOrigin ?? '*' }));
-  app.use(express.json());
+  app.use(express.json({ limit: '5mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.status(200).json({ status: 'ok' });

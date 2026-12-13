@@ -13,6 +13,7 @@ const createEventSchema = z.object({
   dateTime: z.coerce.date(),
   ticketPrice: z.number().min(0, 'Ticket price must be non-negative'),
   seatsAvailable: z.number().int('Seats must be a whole number').min(0),
+  posterUrl: z.string().trim().min(1).nullable().optional(),
 });
 
 const updateEventSchema = createEventSchema.partial().refine(

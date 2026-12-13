@@ -38,6 +38,8 @@ export function DashboardPage() {
   const [bookingTarget, setBookingTarget] = useState<EventItem | null>(null);
   const [editingEvent, setEditingEvent] = useState<EventItem | null | undefined>(undefined);
   const [seatsTarget, setSeatsTarget] = useState<EventItem | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadEvents = useCallback(async (activeFilters: EventSearchParams) => {
     setLoading(true);
@@ -94,17 +96,21 @@ export function DashboardPage() {
     await loadEvents(filters);
   };
 
-  const handleDeleteEvent = async (event: EventItem) => {
-    if (!window.confirm(`Delete "${event.name}" (${event.eventCode})?`)) return;
+  const handleDeleteConfirm = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await api.deleteEvent(event.id);
-      setBanner({ type: 'success', text: `Deleted "${event.name}".` });
+      await api.deleteEvent(deleteTarget.id);
+      setBanner({ type: 'success', text: `Deleted "${deleteTarget.name}".` });
+      setDeleteTarget(null);
       await loadEvents(filters);
     } catch (err) {
       setBanner({
         type: 'error',
         text: err instanceof Error ? err.message : 'Failed to delete event',
       });
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -313,7 +319,7 @@ export function DashboardPage() {
               isAdmin={isAdmin}
               onBook={setBookingTarget}
               onEdit={(ev) => setEditingEvent(ev)}
-              onDelete={handleDeleteEvent}
+              onDelete={(ev) => setDeleteTarget(ev)}
               onAddSeats={setSeatsTarget}
             />
           ))}
@@ -331,6 +337,7 @@ export function DashboardPage() {
       {editingEvent !== undefined && (
         <AdminEventModal
           initialEvent={editingEvent}
+          existingEvents={events}
           onClose={() => setEditingEvent(undefined)}
           onSave={handleSaveEvent}
         />
@@ -342,6 +349,38 @@ export function DashboardPage() {
           onClose={() => setSeatsTarget(null)}
           onConfirm={handleAddSeatsConfirm}
         />
+      )}
+
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl"
+          >
+            <h2 className="text-lg font-bold text-zinc-900">Delete Event?</h2>
+            <p className="mt-1.5 text-sm text-zinc-600">
+              Are you sure you want to delete <strong>{deleteTarget.name}</strong> ({deleteTarget.eventCode})? This cannot be undone.
+            </p>
+            <div className="mt-5 flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleDeleteConfirm}
+                className="rounded-xl border border-rose-700 bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+              >
+                {deleting ? 'Deleting...' : 'Confirm Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );

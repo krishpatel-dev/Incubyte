@@ -25,7 +25,7 @@ export function EventCard({
   const isFillingFast = !isSoldOut && !isPast && event.seatsAvailable <= 20;
   const isBookDisabled = isPast || isSoldOut;
 
-  const posterUrl = getEventPosterUrl(event.category, event.eventCode);
+  const posterUrl = event.posterUrl || getEventPosterUrl(event.category, event.eventCode);
 
   const formattedDate = dateObj.toLocaleString(undefined, {
     weekday: 'short',
@@ -139,11 +139,11 @@ export function EventCard({
         </div>
 
         {isAdmin && (
-          <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-zinc-200/70 pt-2">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-zinc-200/70 pt-2.5">
             <button
               type="button"
               onClick={() => onAddSeats?.(event)}
-              className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-100"
             >
               <PlusCircle className="h-3 w-3" />
               Add Seats
@@ -151,7 +151,7 @@ export function EventCard({
             <button
               type="button"
               onClick={() => onEdit?.(event)}
-              className="inline-flex items-center gap-1 rounded-md bg-zinc-200/70 px-2 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-200"
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-400 bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-zinc-800 transition hover:bg-zinc-200"
             >
               <Pencil className="h-3 w-3" />
               Edit
@@ -159,7 +159,7 @@ export function EventCard({
             <button
               type="button"
               onClick={() => onDelete?.(event)}
-              className="inline-flex items-center gap-1 rounded-md bg-rose-50 px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-400 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 transition hover:bg-rose-100"
             >
               <Trash2 className="h-3 w-3" />
               Delete

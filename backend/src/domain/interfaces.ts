@@ -19,6 +19,7 @@ export interface EventEntity {
   dateTime: Date;
   ticketPrice: number;
   seatsAvailable: number;
+  posterUrl?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -50,6 +51,7 @@ export interface CreateEventInput {
   dateTime: Date;
   ticketPrice: number;
   seatsAvailable: number;
+  posterUrl?: string | null;
 }
 
 export type UpdateEventInput = Partial<CreateEventInput>;
