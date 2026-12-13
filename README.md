@@ -1,4 +1,4 @@
-# Avenue — Life happens out there.
+# Avenue: Life happens out there.
 
 A full-stack Event Ticket Booking System built with **Node.js, TypeScript, Express, Prisma, PostgreSQL, React, and Tailwind CSS**, engineered using **Test-Driven Development (Red → Green → Refactor)** and **SOLID** principles.
 
@@ -108,8 +108,6 @@ This monorepo is configured for two separate Vercel projects (Frontend SPA + Bac
 
 ## Screenshots
 
-Save your screenshots in [`docs/screenshots/`](./docs/screenshots/) using the filenames below and they will render automatically:
-
 ### 1. Login Page (Cinematic Live-Event Hero)
 ![Avenue Login Page](./docs/screenshots/01-login.png)
 
@@ -123,7 +121,15 @@ Save your screenshots in [`docs/screenshots/`](./docs/screenshots/) using the fi
 ![Avenue My Bookings](./docs/screenshots/04-my-bookings.png)
 
 ### 5. Admin Event Management
-![Avenue Admin Controls](./docs/screenshots/05-admin-controls.png)
+- **Demo Admin Credentials:** `admin@stagepass.dev` / `Admin@123`
+
+![Avenue Admin Controls](./docs/screenshots/05-admin-controls-1.png)
+
+![Avenue Admin Controls](./docs/screenshots/05-admin-controls-2.png)
+
+![Avenue Admin Controls](./docs/screenshots/05-admin-controls-3.png)
+
+![Avenue Admin Controls](./docs/screenshots/05-admin-controls-4.png)
 
 ---
 
