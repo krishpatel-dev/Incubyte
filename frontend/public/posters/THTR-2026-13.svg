@@ -32,12 +32,13 @@
   <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
 
   <!-- Accent bar -->
-  <rect x="28" y="293" width="44" height="4" rx="2" fill="#D8F3DC"/>
+  <rect x="28" y="279" width="44" height="4" rx="2" fill="#D8F3DC"/>
 
   <!-- Show Title -->
-  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">A Streetcar</text>
-    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Named Desire</text>
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Biswa Kalyan</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Rath: Mood</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Kharab</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#D8F3DC" letter-spacing="1.5">CHENNAI</text>
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#D8F3DC" letter-spacing="1.5">HYDERABAD</text>
 </svg>

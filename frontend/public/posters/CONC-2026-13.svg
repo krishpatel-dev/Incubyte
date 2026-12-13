@@ -20,11 +20,10 @@
   <rect width="400" height="600" fill="url(#bg-12)"/>
   <circle cx="236" cy="182" r="140" fill="url(#spot-12)"/>
   
-        <circle cx="200" cy="210" r="115" fill="none" stroke="#FF9E00" stroke-width="2" stroke-opacity="0.35"/>
-        <circle cx="200" cy="210" r="82" fill="none" stroke="#FFD166" stroke-width="2" stroke-opacity="0.5"/>
-        <circle cx="200" cy="210" r="46" fill="#FF9E00" fill-opacity="0.22"/>
-        <polygon points="80,0 200,260 320,0" fill="url(#spot-12)" opacity="0.45"/>
-      
+      <polygon points="200,55 310,120 310,230 200,295 90,230 90,120" fill="none" stroke="#FF9E00" stroke-width="2.5" stroke-opacity="0.55"/>
+      <polygon points="200,95 270,135 270,215 200,255 130,215 130,135" fill="#7B2CBF" fill-opacity="0.45"/>
+      <circle cx="200" cy="175" r="24" fill="#FFD166" fill-opacity="0.8"/>
+    
   <rect width="400" height="600" fill="url(#fade-12)"/>
 
   <!-- Subtle editorial framing line -->
@@ -34,10 +33,10 @@
   <rect x="28" y="279" width="44" height="4" rx="2" fill="#FFD166"/>
 
   <!-- Show Title -->
-  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Sitar &amp;</text>
-    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Electronica:</text>
-    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Rishab Sharma</text>
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">When Chai Met</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Toast: Acoustic</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Live</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFD166" letter-spacing="1.5">JAIPUR</text>
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFD166" letter-spacing="1.5">BENGALURU</text>
 </svg>

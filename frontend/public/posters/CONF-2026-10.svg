@@ -20,9 +20,9 @@
   <rect width="400" height="600" fill="url(#bg-48)"/>
   <circle cx="224" cy="178" r="140" fill="url(#spot-48)"/>
   
-      <rect x="75" y="75" width="250" height="170" rx="20" fill="none" stroke="#FF4081" stroke-width="2" stroke-opacity="0.45" transform="rotate(-6 200 160)"/>
-      <rect x="95" y="95" width="210" height="130" rx="16" fill="#7B1FA2" fill-opacity="0.35" transform="rotate(4 200 160)"/>
-      <circle cx="280" cy="120" r="35" fill="#FFD54F" fill-opacity="0.3"/>
+      <polygon points="200,55 310,120 310,230 200,295 90,230 90,120" fill="none" stroke="#FF4081" stroke-width="2.5" stroke-opacity="0.55"/>
+      <polygon points="200,95 270,135 270,215 200,255 130,215 130,135" fill="#7B1FA2" fill-opacity="0.45"/>
+      <circle cx="200" cy="175" r="24" fill="#FFD54F" fill-opacity="0.8"/>
     
   <rect width="400" height="600" fill="url(#fade-48)"/>
 
@@ -33,9 +33,9 @@
   <rect x="28" y="293" width="44" height="4" rx="2" fill="#FFD54F"/>
 
   <!-- Show Title -->
-  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Open Source</text>
-    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">India Meetup</text>
+  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">India AI Impact</text>
+    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Summit 2026</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFD54F" letter-spacing="1.5">KOLKATA</text>
+  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFD54F" letter-spacing="1.5">NEW DELHI</text>
 </svg>

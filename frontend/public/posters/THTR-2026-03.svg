@@ -20,9 +20,9 @@
   <rect width="400" height="600" fill="url(#bg-17)"/>
   <circle cx="261" cy="197" r="140" fill="url(#spot-17)"/>
   
-      <polygon points="200,30 340,260 60,260" fill="url(#spot-17)" opacity="0.5"/>
-      <circle cx="200" cy="195" r="70" fill="none" stroke="#00E5FF" stroke-width="3" stroke-opacity="0.55"/>
-      <circle cx="200" cy="195" r="14" fill="#A7FFEB" fill-opacity="0.9"/>
+      <polygon points="200,55 310,120 310,230 200,295 90,230 90,120" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="0.55"/>
+      <polygon points="200,95 270,135 270,215 200,255 130,215 130,135" fill="#00695C" fill-opacity="0.45"/>
+      <circle cx="200" cy="175" r="24" fill="#A7FFEB" fill-opacity="0.8"/>
     
   <rect width="400" height="600" fill="url(#fade-17)"/>
 
@@ -33,8 +33,8 @@
   <rect x="28" y="293" width="44" height="4" rx="2" fill="#A7FFEB"/>
 
   <!-- Show Title -->
-  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Zakir Khan: Papa</text>
-    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Yaar Live</text>
+  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Samay Raina:</text>
+    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Unfiltered Live</text>
 
   <!-- City / Edition Tag -->
   <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#A7FFEB" letter-spacing="1.5">AHMEDABAD</text>

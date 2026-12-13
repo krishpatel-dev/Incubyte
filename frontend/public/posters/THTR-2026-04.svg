@@ -32,12 +32,13 @@
   <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
 
   <!-- Accent bar -->
-  <rect x="28" y="293" width="44" height="4" rx="2" fill="#FFE082"/>
+  <rect x="28" y="279" width="44" height="4" rx="2" fill="#FFE082"/>
 
   <!-- Show Title -->
-  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Waiting for</text>
-    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Godot</text>
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Jimmy Carr:</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Laughs Funny</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">India Tour</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFE082" letter-spacing="1.5">BENGALURU</text>
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFE082" letter-spacing="1.5">MUMBAI</text>
 </svg>

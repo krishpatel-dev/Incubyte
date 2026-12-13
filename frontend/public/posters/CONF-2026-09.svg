@@ -20,10 +20,10 @@
   <rect width="400" height="600" fill="url(#bg-47)"/>
   <circle cx="171" cy="147" r="140" fill="url(#spot-47)"/>
   
-    <circle cx="130" cy="150" r="70" fill="#5A189A" fill-opacity="0.45"/>
-    <circle cx="260" cy="180" r="85" fill="#E0AAFF" fill-opacity="0.3"/>
-    <line x1="40" y1="250" x2="360" y2="90" stroke="#FF6D00" stroke-width="2" stroke-opacity="0.4"/>
-  
+      <polygon points="200,55 310,120 310,230 200,295 90,230 90,120" fill="none" stroke="#E0AAFF" stroke-width="2.5" stroke-opacity="0.55"/>
+      <polygon points="200,95 270,135 270,215 200,255 130,215 130,135" fill="#5A189A" fill-opacity="0.45"/>
+      <circle cx="200" cy="175" r="24" fill="#FF6D00" fill-opacity="0.8"/>
+    
   <rect width="400" height="600" fill="url(#fade-47)"/>
 
   <!-- Subtle editorial framing line -->
@@ -33,9 +33,9 @@
   <rect x="28" y="293" width="44" height="4" rx="2" fill="#FF6D00"/>
 
   <!-- Show Title -->
-  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Cybersecurity &amp;</text>
-    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">AppSec Conclave</text>
+  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">DevNext 2026: AI</text>
+    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Engineering</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FF6D00" letter-spacing="1.5">CHENNAI</text>
+  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FF6D00" letter-spacing="1.5">HYDERABAD</text>
 </svg>

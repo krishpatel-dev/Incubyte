@@ -33,10 +33,10 @@
   <rect x="28" y="279" width="44" height="4" rx="2" fill="#F472B6"/>
 
   <!-- Show Title -->
-  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Ritviz &amp;</text>
-    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Nucleya: Bass</text>
-    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Yatra</text>
+  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Darshan Raval:</text>
+    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Love Letters</text>
+    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Tour</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F472B6" letter-spacing="1.5">NEW DELHI</text>
+  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#F472B6" letter-spacing="1.5">MUMBAI</text>
 </svg>

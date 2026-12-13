@@ -20,9 +20,12 @@
   <rect width="400" height="600" fill="url(#bg-29)"/>
   <circle cx="177" cy="149" r="140" fill="url(#spot-29)"/>
   
-      <path d="M20 260 Q200 100 380 260" fill="none" stroke="#F48C06" stroke-width="4" stroke-opacity="0.55"/>
-      <path d="M50 280 Q200 140 350 280" fill="none" stroke="#FFBA08" stroke-width="2" stroke-opacity="0.45"/>
-      <circle cx="200" cy="140" r="45" fill="#F48C06" fill-opacity="0.35"/>
+      <ellipse cx="200" cy="235" rx="155" ry="65" fill="#F48C06" fill-opacity="0.16" stroke="#FFBA08" stroke-width="2" stroke-opacity="0.5"/>
+      <rect x="184" y="185" width="32" height="95" rx="4" fill="#FFBA08" fill-opacity="0.28"/>
+      <line x1="193" y1="150" x2="193" y2="210" stroke="#FFBA08" stroke-width="3" stroke-opacity="0.8"/>
+      <line x1="200" y1="150" x2="200" y2="210" stroke="#FFBA08" stroke-width="3" stroke-opacity="0.8"/>
+      <line x1="207" y1="150" x2="207" y2="210" stroke="#FFBA08" stroke-width="3" stroke-opacity="0.8"/>
+      <circle cx="255" cy="140" r="16" fill="#F48C06" fill-opacity="0.85"/>
     
   <rect width="400" height="600" fill="url(#fade-29)"/>
 
@@ -30,13 +33,12 @@
   <rect x="18" y="18" width="364" height="564" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
 
   <!-- Accent bar -->
-  <rect x="28" y="279" width="44" height="4" rx="2" fill="#FFBA08"/>
+  <rect x="28" y="293" width="44" height="4" rx="2" fill="#FFBA08"/>
 
   <!-- Show Title -->
-  <text x="28" y="317" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Mumbai vs</text>
-    <text x="28" y="349" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Bengaluru: Super</text>
-    <text x="28" y="381" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Over Showdown</text>
+  <text x="28" y="331" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">IPL 2026: Mumbai</text>
+    <text x="28" y="363" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Indians vs RCB</text>
 
   <!-- City / Edition Tag -->
-  <text x="28" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFBA08" letter-spacing="1.5">MUMBAI</text>
+  <text x="28" y="407" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFBA08" letter-spacing="1.5">MUMBAI</text>
 </svg>

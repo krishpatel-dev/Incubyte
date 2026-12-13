@@ -12,9 +12,9 @@ export function getEventPosterUrl(_category: string, eventCode: string): string 
   return `/posters/${encodeURIComponent(eventCode.trim())}.svg`;
 }
 
-/** Fallback vertical poster artwork for newly created custom events. */
+/** Fallback banner artwork for newly created custom events. */
 export function getFallbackPosterUrl(category: string): string {
-  return `/posters/${normalizeCategory(category)}-1.jpg`;
+  return `/posters/hero-${normalizeCategory(category)}.jpg`;
 }
 
 /** Returns the wide horizontal 16:9 banner image for the Featured Carousel. */
