@@ -40,12 +40,12 @@ export function AvenueLogo({ variant = 'dark', showTagline = false }: AvenueLogo
         <circle cx="20" cy="17.2" r="2" fill="#FDE047" />
       </svg>
 
-      <div className="leading-none">
-        <span className={`block text-xl font-black tracking-wider uppercase ${textColor}`}>
+      <div className="flex flex-col justify-center">
+        <span className={`block text-lg font-black leading-none tracking-wider uppercase ${textColor}`}>
           Avenue
         </span>
         {showTagline && (
-          <span className={`mt-1 block text-[11px] font-medium tracking-wide ${taglineColor}`}>
+          <span className={`mt-0.5 block text-[11px] font-medium leading-tight tracking-wide ${taglineColor}`}>
             Life happens out there.
           </span>
         )}
