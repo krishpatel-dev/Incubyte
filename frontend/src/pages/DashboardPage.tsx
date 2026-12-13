@@ -293,11 +293,11 @@ export function DashboardPage() {
         </form>
       </div>
 
-      {/* Events Grid */}
+      {/* Events Grid (5-column vertical poster grid like BookMyShow) */}
       {loading ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-            <div key={n} className="h-80 animate-pulse rounded-2xl border border-zinc-200 bg-white" />
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+            <div key={n} className="aspect-[2/3] animate-pulse rounded-2xl bg-zinc-200" />
           ))}
         </div>
       ) : events.length === 0 ? (
@@ -305,7 +305,7 @@ export function DashboardPage() {
           No upcoming events match your criteria. Try clearing filters.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {events.map((event) => (
             <EventCard
               key={event.id}
