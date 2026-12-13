@@ -33,3 +33,4 @@ backend/src/generated/
 
 # Submission bundles
 *.bundle
+.neon

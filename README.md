@@ -28,25 +28,20 @@ A full-stack Event Ticket Booking System built with **Node.js, TypeScript, Expre
 
 ### Prerequisites
 - Node.js 20+ (tested on Node v24.14.0)
-- Docker & Docker Compose (or a running PostgreSQL 16 instance)
+- A PostgreSQL database (hosted on **Neon** — free serverless Postgres)
 
-### 1. Start PostgreSQL
-```bash
-docker compose up -d postgres
-```
-
-### 2. Backend Setup
+### 1. Backend Setup
 ```bash
 cd backend
-cp ../.env.example .env   # Uses port 5434 by default to avoid local Postgres conflicts
+cp ../.env.example .env   # Paste your Neon DATABASE_URL
 npm install
 npx prisma generate
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 npm run prisma:seed       # Seeds admin@stagepass.dev / Admin@123 + 50 real 2026 events
 npm run dev               # Runs API on http://localhost:4000
 ```
 
-### 3. Frontend Setup
+### 2. Frontend Setup
 ```bash
 cd frontend
 npm install
@@ -93,16 +88,25 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test breakdown and coverage 
 
 ---
 
-## Deploying to Vercel
+## Live Deployment (Vercel + Neon)
 
-This monorepo is configured for two separate Vercel projects (Frontend SPA + Backend Serverless API) backed by a managed PostgreSQL database (e.g., Neon or Supabase):
+- **Backend API (Vercel Serverless):** https://avenue-api-liart.vercel.app (`GET /api/health` → `{"status":"ok"}`)
+- **Database:** Serverless PostgreSQL on **Neon** (`neondb`, Asia Pacific Singapore)
 
-1. **Backend (`backend/` root directory on Vercel)**:
-   - Set environment variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CORS_ORIGIN=https://<your-frontend>.vercel.app`.
-   - Run `npx prisma migrate deploy` and `npm run prisma:seed` once against your production `DATABASE_URL`.
-2. **Frontend (`frontend/` root directory on Vercel)**:
-   - Framework Preset: **Vite**
-   - Set environment variable: `VITE_API_URL=https://<your-backend>.vercel.app/api`.
+### How This Monorepo Deploys to Vercel
+This repository is deployed as two separate Vercel projects from `main`:
+
+1. **Backend Project (`backend/` Root Directory, Preset: `Express`)**
+   - Uses [backend/api/index.ts](./backend/api/index.ts), [backend/vercel.json](./backend/vercel.json), and `postinstall: prisma generate`.
+   - Required Environment Variables:
+     - `DATABASE_URL` (Neon pooled connection string)
+     - `JWT_SECRET` (32+ char secret)
+     - `JWT_EXPIRES_IN=7d`
+     - `CORS_ORIGIN` (Frontend Vercel URL)
+2. **Frontend Project (`frontend/` Root Directory, Preset: `Vite`)**
+   - Uses [frontend/vercel.json](./frontend/vercel.json) for SPA client-side route rewrites.
+   - Required Environment Variable:
+     - `VITE_API_URL=https://avenue-api-liart.vercel.app/api`
 
 ---
 
