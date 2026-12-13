@@ -184,8 +184,8 @@ export function DashboardPage() {
         )}
       </div>
 
-      {/* Category Pills + Search Bar */}
-      <div className="mb-6 space-y-3">
+      {/* Sticky Category Pills + Search Bar */}
+      <div className="sticky top-[61px] z-20 -mx-4 mb-6 space-y-3 bg-[#F5F5F7]/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {categoryTabs.map((tab) => {

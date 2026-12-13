@@ -16,7 +16,7 @@ const makeEvent = (id: string, name: string, category: string): EventItem => ({
 });
 
 describe('FeaturedCarousel', () => {
-  it('renders featured slides, auto-advances, and supports manual navigation', async () => {
+  it('renders featured slides, auto-advances, and wraps seamlessly from last to first', async () => {
     vi.useFakeTimers();
     const events = [
       makeEvent('1', 'Show One', 'concert'),
@@ -26,20 +26,24 @@ describe('FeaturedCarousel', () => {
 
     render(<FeaturedCarousel events={events} onBook={onBook} />);
 
-    expect(screen.getByText('Show One')).toBeInTheDocument();
+    expect(screen.getAllByText('Show One').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Show Two')).toBeInTheDocument();
 
-    // Auto-advance after 4.5s
+    // Auto-advance to slide 2
     act(() => {
       vi.advanceTimersByTime(4500);
     });
+    expect(screen.getByRole('button', { name: 'Go to slide 2' }).className).toContain('w-6');
 
-    const slide2Dot = screen.getByRole('button', { name: 'Go to slide 2' });
-    expect(slide2Dot.className).toContain('w-6');
+    // Auto-advance past last slide -> wraps dot back to slide 1 while sliding right-to-left
+    act(() => {
+      vi.advanceTimersByTime(4500);
+    });
+    expect(screen.getByRole('button', { name: 'Go to slide 1' }).className).toContain('w-6');
 
     vi.useRealTimers();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Previous featured event' }));
-    expect(screen.getByRole('button', { name: 'Go to slide 1' }).className).toContain('w-6');
+    await userEvent.click(screen.getByRole('button', { name: 'Next featured event' }));
+    expect(screen.getByRole('button', { name: 'Go to slide 2' }).className).toContain('w-6');
   });
 });

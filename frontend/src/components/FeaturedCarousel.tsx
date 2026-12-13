@@ -8,31 +8,52 @@ interface FeaturedCarouselProps {
   onBook: (event: EventItem) => void;
 }
 
-/** Auto-advancing horizontal carousel highlighting top upcoming experiences with 16:9 banners. */
+/** Auto-advancing horizontal carousel with seamless right-to-left infinite wrap. */
 export function FeaturedCarousel({ events, onBook }: FeaturedCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
 
   const count = events.length;
+  // Clone first slide at the end so wrapping from last -> first slides right-to-left
+  const renderedSlides = count > 1 ? [...events, events[0]] : events;
+  const activeDot = count > 0 ? slideIndex % count : 0;
 
   useEffect(() => {
     if (count <= 1 || isPaused) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % count);
+      setAnimate(true);
+      setSlideIndex((prev) => (prev >= count ? 1 : prev + 1));
     }, 4500);
     return () => clearInterval(timer);
   }, [count, isPaused]);
 
+  // Silently snap from cloned last slide back to index 0 after transition completes
   useEffect(() => {
-    if (activeIndex >= count && count > 0) {
-      setActiveIndex(0);
-    }
-  }, [activeIndex, count]);
+    if (count <= 1 || slideIndex !== count) return;
+    const snapTimer = setTimeout(() => {
+      setAnimate(false);
+      setSlideIndex(0);
+    }, 520);
+    return () => clearTimeout(snapTimer);
+  }, [slideIndex, count]);
 
   if (count === 0) return null;
 
-  const goPrev = () => setActiveIndex((prev) => (prev - 1 + count) % count);
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % count);
+  const goPrev = () => {
+    setAnimate(true);
+    setSlideIndex((prev) => (prev <= 0 ? count - 1 : prev - 1));
+  };
+
+  const goNext = () => {
+    setAnimate(true);
+    setSlideIndex((prev) => (prev >= count ? 1 : prev + 1));
+  };
+
+  const goToDot = (idx: number) => {
+    setAnimate(true);
+    setSlideIndex(idx);
+  };
 
   return (
     <section
@@ -43,24 +64,22 @@ export function FeaturedCarousel({ events, onBook }: FeaturedCarouselProps) {
     >
       {/* Horizontal sliding track */}
       <div
-        className="flex transition-transform duration-500 ease-out"
-        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        className={`flex ${animate ? 'transition-transform duration-500 ease-out' : ''}`}
+        style={{ transform: `translateX(-${slideIndex * 100}%)` }}
       >
-        {events.map((event) => {
+        {renderedSlides.map((event, idx) => {
           const bannerUrl = getHeroBannerUrl(event.category);
 
           return (
             <div
-              key={event.id}
+              key={`${event.id}-${idx}`}
               className="relative w-full shrink-0 overflow-hidden p-6 text-white sm:px-14 sm:py-10"
             >
-              {/* Wide 16:9 Horizontal Banner Image */}
               <img
                 src={bannerUrl}
                 alt={`${event.name} banner`}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              {/* Editorial dark gradient scrim for crisp contrast */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-zinc-950/65 to-zinc-950/40" />
 
               <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -145,9 +164,9 @@ export function FeaturedCarousel({ events, onBook }: FeaturedCarouselProps) {
                 key={ev.id}
                 type="button"
                 aria-label={`Go to slide ${idx + 1}`}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => goToDot(idx)}
                 className={`h-2 rounded-full transition-all ${
-                  idx === activeIndex ? 'w-6 bg-[#F84464]' : 'w-2 bg-white/45 hover:bg-white/75'
+                  idx === activeDot ? 'w-6 bg-[#F84464]' : 'w-2 bg-white/45 hover:bg-white/75'
                 }`}
               />
             ))}

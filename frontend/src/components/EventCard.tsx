@@ -54,8 +54,24 @@ export function EventCard({
           className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
         />
 
-        {/* Subtle top-to-bottom vignette for legibility */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30" />
+        {/* Subtle top-to-bottom vignette + show-poster title treatment */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/35" />
+
+        {/* Show Poster Title & Edition Overlay (BookMyShow / District poster style) */}
+        <div className="pointer-events-none absolute right-3 bottom-10 left-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF7B93]">
+            {event.category === 'concert'
+              ? 'Live In Concert'
+              : event.category === 'theatre'
+                ? 'Live On Stage'
+                : event.category === 'sports'
+                  ? 'Official Matchday'
+                  : '2026 Summit'}
+          </p>
+          <p className="mt-0.5 line-clamp-2 text-sm font-black uppercase leading-tight tracking-tight text-white drop-shadow">
+            {event.name}
+          </p>
+        </div>
 
         {/* Top Badges */}
         <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2">
