@@ -82,6 +82,19 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test breakdown and coverage 
 
 ---
 
+## Deploying to Vercel
+
+This monorepo is ready for two separate Vercel projects (Frontend SPA + Backend Serverless API) backed by a managed PostgreSQL database (e.g. Neon or Supabase):
+
+1. **Backend (`backend/` root directory on Vercel)**:
+   - Set environment variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CORS_ORIGIN=https://<your-frontend>.vercel.app`.
+   - Run `npx prisma migrate deploy` and `npm run prisma:seed` once against your production `DATABASE_URL`.
+2. **Frontend (`frontend/` root directory on Vercel)**:
+   - Framework Preset: **Vite**
+   - Set environment variable: `VITE_API_URL=https://<your-backend>.vercel.app/api`.
+
+---
+
 ## Screenshots
 
 > Add screenshots of the running application (Login, Events Dashboard, Booking Modal, My Bookings, Admin Controls) in `docs/screenshots/` once PostgreSQL is started locally.
