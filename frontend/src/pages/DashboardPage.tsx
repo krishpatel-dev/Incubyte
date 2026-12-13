@@ -1,9 +1,10 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Plus, Search, SlidersHorizontal, RotateCcw, Sparkles, Calendar, MapPin } from 'lucide-react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { Plus, Search, SlidersHorizontal, RotateCcw } from 'lucide-react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { EventItem, EventPayload, EventSearchParams } from '../types';
 import { EventCard } from '../components/EventCard';
+import { FeaturedCarousel } from '../components/FeaturedCarousel';
 import { BookModal } from '../components/BookModal';
 import { AdminEventModal } from '../components/AdminEventModal';
 import { AddSeatsModal } from '../components/AddSeatsModal';
@@ -114,9 +115,29 @@ export function DashboardPage() {
   };
 
   const hasActiveFilters = Object.values(filters).some((v) => v !== undefined && v !== '');
-  const spotlightEvent = !hasActiveFilters
-    ? events.find((e) => e.seatsAvailable > 0 && new Date(e.dateTime) > new Date())
-    : undefined;
+
+  // Pick up to 6 diverse upcoming available events for the Featured Carousel
+  const featuredEvents = useMemo(() => {
+    if (hasActiveFilters) return [];
+    const available = events.filter(
+      (e) => e.seatsAvailable > 0 && new Date(e.dateTime) > new Date(),
+    );
+    const seenCategories = new Set<string>();
+    const diverse: EventItem[] = [];
+    for (const ev of available) {
+      if (!seenCategories.has(ev.category) && diverse.length < 6) {
+        seenCategories.add(ev.category);
+        diverse.push(ev);
+      }
+    }
+    for (const ev of available) {
+      if (diverse.length >= 6) break;
+      if (!diverse.some((d) => d.id === ev.id)) {
+        diverse.push(ev);
+      }
+    }
+    return diverse;
+  }, [events, hasActiveFilters]);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -135,53 +156,9 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Spotlight Hero Banner (BookMyShow / District style) */}
-      {spotlightEvent && !loading && (
-        <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-[#141418] via-[#261224] to-[#4C132D] p-6 text-white shadow-xl sm:p-8">
-          <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#FF7B93] backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
-                Featured Experience
-              </span>
-              <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
-                {spotlightEvent.name}
-              </h1>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-zinc-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-[#FF7B93]" />
-                  {spotlightEvent.venue}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4 text-[#FF7B93]" />
-                  {new Date(spotlightEvent.dateTime).toLocaleString(undefined, {
-                    weekday: 'short',
-                    month: 'short',
-                    day: 'numeric',
-                    hour: 'numeric',
-                    minute: '2-digit',
-                  })}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="text-left md:text-right">
-                <p className="text-xs text-zinc-400">Starting from</p>
-                <p className="text-2xl font-extrabold text-white">
-                  ₹{Number(spotlightEvent.ticketPrice).toLocaleString('en-IN')}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setBookingTarget(spotlightEvent)}
-                className="rounded-xl bg-[#F84464] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#F84464]/30 transition hover:bg-[#e13454]"
-              >
-                Book Now
-              </button>
-            </div>
-          </div>
-        </section>
+      {/* Auto-Swiping Featured Experiences Carousel */}
+      {!loading && featuredEvents.length > 0 && (
+        <FeaturedCarousel events={featuredEvents} onBook={setBookingTarget} />
       )}
 
       {/* Header + Admin Add */}
