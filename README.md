@@ -121,7 +121,7 @@ This monorepo is configured for two separate Vercel projects (Frontend SPA + Bac
 ![Avenue My Bookings](./docs/screenshots/04-my-bookings.png)
 
 ### 5. Admin Event Management
-- **Demo Admin Credentials:** `admin@stagepass.dev` / `Admin@123`
+**Demo Admin Credentials:** `admin@stagepass.dev` / `Admin@123`
 
 ![Avenue Admin Controls](./docs/screenshots/05-admin-controls-1.png)
 
