@@ -27,19 +27,19 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5F5F7] px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F84464] text-white shadow-md shadow-[#F84464]/30">
             <Ticket className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Create your StagePass account</h1>
-          <p className="mt-1 text-sm text-slate-400">Book concerts, conferences, sports, and theatre</p>
+          <h1 className="text-2xl font-extrabold text-zinc-900">Join StagePass</h1>
+          <p className="mt-1 text-sm text-zinc-500">Book concerts, conferences, sports, and theatre</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="reg-name" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="reg-name" className="block text-sm font-medium text-zinc-700">
               Full Name
             </label>
             <input
@@ -49,12 +49,12 @@ export function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Krish Patel"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-zinc-900 focus:border-[#F84464] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-email" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="reg-email" className="block text-sm font-medium text-zinc-700">
               Email
             </label>
             <input
@@ -64,12 +64,12 @@ export function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-zinc-900 focus:border-[#F84464] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-password" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="reg-password" className="block text-sm font-medium text-zinc-700">
               Password (min 6 characters)
             </label>
             <input
@@ -80,12 +80,12 @@ export function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-zinc-900 focus:border-[#F84464] focus:outline-none"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
               {error}
             </p>
           )}
@@ -93,15 +93,15 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#F84464] py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e13454] disabled:opacity-50"
           >
             {submitting ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-400">
+        <p className="mt-6 text-center text-sm text-zinc-500">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-indigo-400 hover:text-indigo-300">
+          <Link to="/login" className="font-semibold text-[#F84464] hover:underline">
             Sign in
           </Link>
         </p>

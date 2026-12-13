@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Users, Pencil, Trash2, PlusCircle } from 'lucide-react';
+import { Calendar, MapPin, Pencil, Trash2, PlusCircle, Music, Trophy, Theater, Mic2 } from 'lucide-react';
 import { EventItem } from '../types';
 
 interface EventCardProps {
@@ -10,12 +10,37 @@ interface EventCardProps {
   onAddSeats?: (event: EventItem) => void;
 }
 
-const categoryColors: Record<string, string> = {
-  concert: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
-  conference: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  sports: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  theatre: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+const posterThemes: Record<string, { gradient: string; pill: string }> = {
+  concert: {
+    gradient: 'from-[#2D1038] via-[#6D1B4B] to-[#C82353]',
+    pill: 'bg-pink-500/20 text-pink-100 border-pink-300/30',
+  },
+  conference: {
+    gradient: 'from-[#0F172A] via-[#1E3A5F] to-[#0E7490]',
+    pill: 'bg-cyan-500/20 text-cyan-100 border-cyan-300/30',
+  },
+  sports: {
+    gradient: 'from-[#052E16] via-[#065F46] to-[#0D9488]',
+    pill: 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30',
+  },
+  theatre: {
+    gradient: 'from-[#3B1810] via-[#7C2D12] to-[#B45309]',
+    pill: 'bg-amber-500/20 text-amber-100 border-amber-300/30',
+  },
 };
+
+function CategoryIcon({ category }: { category: string }) {
+  switch (category.toLowerCase()) {
+    case 'concert':
+      return <Music className="h-12 w-12 text-white/20" />;
+    case 'sports':
+      return <Trophy className="h-12 w-12 text-white/20" />;
+    case 'theatre':
+      return <Theater className="h-12 w-12 text-white/20" />;
+    default:
+      return <Mic2 className="h-12 w-12 text-white/20" />;
+  }
+}
 
 export function EventCard({
   event,
@@ -25,94 +50,130 @@ export function EventCard({
   onDelete,
   onAddSeats,
 }: EventCardProps) {
-  const isPast = new Date(event.dateTime) <= new Date();
+  const dateObj = new Date(event.dateTime);
+  const isPast = dateObj <= new Date();
   const isSoldOut = event.seatsAvailable <= 0;
+  const isFillingFast = !isSoldOut && !isPast && event.seatsAvailable <= 20;
   const isBookDisabled = isPast || isSoldOut;
 
-  const badgeStyle =
-    categoryColors[event.category.toLowerCase()] ??
-    'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+  const theme = posterThemes[event.category.toLowerCase()] ?? posterThemes.concert;
 
-  const formattedDate = new Date(event.dateTime).toLocaleString(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
+  const monthBadge = dateObj.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+  const dayBadge = dateObj.getDate();
+  const formattedDateTime = dateObj.toLocaleString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
   });
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-slate-700">
-      <div>
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${badgeStyle}`}>
-            {event.category}
-          </span>
-          <span className="font-mono text-xs text-slate-400">{event.eventCode}</span>
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+      {/* Poster Header */}
+      <div className={`relative h-36 bg-gradient-to-br ${theme.gradient} p-4 text-white`}>
+        <div className="absolute right-4 bottom-3 transition-transform duration-300 group-hover:scale-110">
+          <CategoryIcon category={event.category} />
         </div>
 
-        <h3 className="text-lg font-semibold text-white">{event.name}</h3>
+        <div className="flex items-start justify-between">
+          <div className="flex flex-col items-center rounded-xl bg-white/95 px-2.5 py-1 text-center text-zinc-900 shadow-sm">
+            <span className="text-[10px] font-bold tracking-wider text-[#F84464]">{monthBadge}</span>
+            <span className="text-base font-extrabold leading-tight">{dayBadge}</span>
+          </div>
 
-        <div className="mt-3 space-y-2 text-sm text-slate-300">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
-            <span>{event.venue}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
-            <span>{formattedDate}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 shrink-0 text-slate-400" />
-            <span className={isSoldOut ? 'font-medium text-rose-400' : 'text-emerald-400'}>
-              {isSoldOut ? 'Sold Out' : `${event.seatsAvailable} seats available`}
+          {isSoldOut ? (
+            <span className="rounded-full bg-zinc-950/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-rose-300">
+              Sold Out
             </span>
-          </div>
+          ) : isFillingFast ? (
+            <span className="rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-zinc-950 shadow-sm">
+              Filling Fast · {event.seatsAvailable} left
+            </span>
+          ) : (
+            <span className="rounded-full bg-black/30 px-2.5 py-1 font-mono text-[11px] text-white/85 backdrop-blur-sm">
+              {event.eventCode}
+            </span>
+          )}
+        </div>
+
+        <div className="absolute bottom-3 left-4">
+          <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize backdrop-blur-sm ${theme.pill}`}>
+            {event.category}
+          </span>
         </div>
       </div>
 
-      <div className="mt-5 border-t border-slate-800 pt-4">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400">Ticket Price</p>
-            <p className="text-xl font-bold text-white">₹{Number(event.ticketPrice).toFixed(2)}</p>
-          </div>
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-4">
+        <div>
+          <h3 className="line-clamp-2 text-base font-bold leading-snug text-zinc-900">
+            {event.name}
+          </h3>
 
-          <button
-            type="button"
-            disabled={isBookDisabled}
-            onClick={() => onBook(event)}
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
-          >
-            {isPast ? 'Ended' : isSoldOut ? 'Sold Out' : 'Book'}
-          </button>
+          <div className="mt-2.5 space-y-1.5 text-xs text-zinc-500">
+            <div className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+              <span className="truncate">{event.venue}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+              <span>{formattedDateTime}</span>
+            </div>
+          </div>
         </div>
 
-        {isAdmin && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3">
+        <div className="mt-4 border-t border-zinc-100 pt-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-medium text-zinc-400">
+                {isSoldOut ? 'No seats left' : `${event.seatsAvailable} seats available`}
+              </p>
+              <p className="text-lg font-extrabold text-zinc-900">
+                ₹{Number(event.ticketPrice).toLocaleString('en-IN')}
+                <span className="text-xs font-normal text-zinc-400"> onwards</span>
+              </p>
+            </div>
+
             <button
               type="button"
-              onClick={() => onAddSeats?.(event)}
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20"
+              disabled={isBookDisabled}
+              onClick={() => onBook(event)}
+              className="rounded-xl bg-[#F84464] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e13454] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
             >
-              <PlusCircle className="h-3.5 w-3.5" />
-              Add Seats
-            </button>
-            <button
-              type="button"
-              onClick={() => onEdit?.(event)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700"
-            >
-              <Pencil className="h-3.5 w-3.5" />
-              Edit
-            </button>
-            <button
-              type="button"
-              onClick={() => onDelete?.(event)}
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              Delete
+              {isPast ? 'Ended' : isSoldOut ? 'Sold Out' : 'Book'}
             </button>
           </div>
-        )}
+
+          {isAdmin && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-zinc-100 pt-2.5">
+              <button
+                type="button"
+                onClick={() => onAddSeats?.(event)}
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
+              >
+                <PlusCircle className="h-3.5 w-3.5" />
+                Add Seats
+              </button>
+              <button
+                type="button"
+                onClick={() => onEdit?.(event)}
+                className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-2 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-200"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+                Edit
+              </button>
+              <button
+                type="button"
+                onClick={() => onDelete?.(event)}
+                className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Delete
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );

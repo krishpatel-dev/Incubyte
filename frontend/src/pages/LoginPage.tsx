@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket } from 'lucide-react';
+import { Ticket, Music, Trophy, Theater } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function LoginPage() {
@@ -26,68 +26,98 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
-            <Ticket className="h-6 w-6" />
-          </div>
-          <h1 className="text-2xl font-bold text-white">Welcome back to StagePass</h1>
-          <p className="mt-1 text-sm text-slate-400">Sign in to browse and book upcoming events</p>
+    <div className="grid min-h-screen bg-[#F5F5F7] lg:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-gradient-to-br from-[#141418] via-[#2B1228] to-[#581434] p-12 text-white lg:flex">
+        <div className="flex items-center gap-2.5 text-xl font-extrabold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F84464]">
+            <Ticket className="h-5 w-5" />
+          </span>
+          StagePass
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="login-email" className="block text-sm font-medium text-slate-300">
-              Email
-            </label>
-            <input
-              id="login-email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
-            />
+        <div className="max-w-md space-y-6">
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
+            Your front-row pass to concerts, theatre, sports &amp; summits.
+          </h1>
+          <div className="grid grid-cols-3 gap-3 text-xs text-zinc-300">
+            <div className="rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
+              <Music className="mb-2 h-5 w-5 text-[#FF7B93]" />
+              Live Concerts
+            </div>
+            <div className="rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
+              <Trophy className="mb-2 h-5 w-5 text-[#FF7B93]" />
+              Stadium Sports
+            </div>
+            <div className="rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
+              <Theater className="mb-2 h-5 w-5 text-[#FF7B93]" />
+              Plays &amp; Comedy
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-zinc-400">Instant e-tickets · Atomic seat reservations</p>
+      </div>
+
+      <div className="flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl">
+          <div className="mb-6">
+            <h2 className="text-2xl font-extrabold text-zinc-900">Sign in to StagePass</h2>
+            <p className="mt-1 text-sm text-zinc-500">Enter your credentials to book tickets</p>
           </div>
 
-          <div>
-            <label htmlFor="login-password" className="block text-sm font-medium text-slate-300">
-              Password
-            </label>
-            <input
-              id="login-password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="login-email" className="block text-sm font-medium text-zinc-700">
+                Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-zinc-900 focus:border-[#F84464] focus:outline-none"
+              />
+            </div>
 
-          {error && (
-            <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
-              {error}
-            </p>
-          )}
+            <div>
+              <label htmlFor="login-password" className="block text-sm font-medium text-zinc-700">
+                Password
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-zinc-900 focus:border-[#F84464] focus:outline-none"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
-          >
-            {submitting ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
+            {error && (
+              <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                {error}
+              </p>
+            )}
 
-        <p className="mt-6 text-center text-sm text-slate-400">
-          Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-medium text-indigo-400 hover:text-indigo-300">
-            Create one
-          </Link>
-        </p>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-xl bg-[#F84464] py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e13454] disabled:opacity-50"
+            >
+              {submitting ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-sm text-zinc-500">
+            New to StagePass?{' '}
+            <Link to="/register" className="font-semibold text-[#F84464] hover:underline">
+              Create an account
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { X } from 'lucide-react';
+import { X, Calendar, MapPin, Ticket } from 'lucide-react';
 import { EventItem } from '../types';
 
 interface BookModalProps {
@@ -30,26 +30,43 @@ export function BookModal({ event, onClose, onConfirm }: BookModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
-        <div className="flex items-start justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div className="flex items-start justify-between border-b border-zinc-100 bg-zinc-50 px-6 py-4">
           <div>
-            <h2 className="text-xl font-bold text-white">Book Tickets</h2>
-            <p className="mt-1 text-sm text-slate-400">{event.name}</p>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#F84464]">
+              <Ticket className="h-3.5 w-3.5" />
+              Select Tickets
+            </span>
+            <h2 className="mt-0.5 text-lg font-bold text-zinc-900">{event.name}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-full p-1.5 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-700"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 p-6">
+          <div className="space-y-1 text-xs text-zinc-500">
+            <p className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-zinc-400" />
+              {event.venue}
+            </p>
+            <p className="flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+              {new Date(event.dateTime).toLocaleString(undefined, {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              })}
+            </p>
+          </div>
+
           <div>
-            <label htmlFor="ticket-count" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="ticket-count" className="block text-sm font-medium text-zinc-700">
               Number of Tickets (Max {event.seatsAvailable})
             </label>
             <input
@@ -63,34 +80,34 @@ export function BookModal({ event, onClose, onConfirm }: BookModalProps) {
                 const parsed = parseInt(e.target.value, 10);
                 setTickets(Number.isNaN(parsed) ? 0 : parsed);
               }}
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-zinc-900 focus:border-[#F84464] focus:outline-none"
               required
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-4 py-3">
-            <span className="text-sm text-slate-400">Total Price</span>
-            <span className="text-lg font-bold text-indigo-400">₹{totalPrice}</span>
+          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3">
+            <span className="text-sm font-medium text-zinc-600">Total Payable</span>
+            <span className="text-xl font-extrabold text-zinc-900">₹{totalPrice}</span>
           </div>
 
           {error && (
-            <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
               {error}
             </p>
           )}
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-1">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800"
+              className="rounded-xl border border-zinc-200 px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || tickets < 1 || tickets > event.seatsAvailable}
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+              className="rounded-xl bg-[#F84464] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#e13454] disabled:opacity-50"
             >
               {submitting ? 'Booking...' : 'Confirm Booking'}
             </button>

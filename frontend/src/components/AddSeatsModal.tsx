@@ -28,18 +28,18 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
         <div className="flex items-start justify-between">
           <div>
-            <h2 className="text-lg font-bold text-white">Add Seats</h2>
-            <p className="text-sm text-slate-400">{event.name}</p>
+            <h2 className="text-lg font-bold text-zinc-900">Add Seats</h2>
+            <p className="text-sm text-zinc-500">{event.name}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-full p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -47,7 +47,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label htmlFor="seats-to-add" className="block text-sm font-medium text-slate-300">
+            <label htmlFor="seats-to-add" className="block text-sm font-medium text-zinc-700">
               Seats to Add
             </label>
             <input
@@ -56,14 +56,17 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
               min={1}
               step={1}
               required
-              value={seats}
-              onChange={(e) => setSeats(Math.max(1, parseInt(e.target.value || '1', 10)))}
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-white focus:border-indigo-500 focus:outline-none"
+              value={seats || ''}
+              onChange={(e) => {
+                const parsed = parseInt(e.target.value, 10);
+                setSeats(Number.isNaN(parsed) ? 0 : parsed);
+              }}
+              className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-zinc-900 focus:border-[#F84464] focus:outline-none"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
               {error}
             </p>
           )}
@@ -72,14 +75,14 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800"
+              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={submitting}
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+              disabled={submitting || seats < 1}
+              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               {submitting ? 'Adding...' : 'Add Seats'}
             </button>

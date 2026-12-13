@@ -51,18 +51,21 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
     }
   };
 
+  const inputClass =
+    'mt-1 w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-[#F84464] focus:outline-none';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+          <h2 className="text-lg font-bold text-zinc-900">
             {initialEvent ? 'Edit Event' : 'Create New Event'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-full p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -70,24 +73,20 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
 
         <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-slate-300">Event Code</label>
+            <label className="block text-xs font-medium text-zinc-600">Event Code</label>
             <input
               type="text"
               required
               value={eventCode}
               onChange={(e) => setEventCode(e.target.value)}
-              placeholder="CONC-2026-01"
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              placeholder="CONC-2026-51"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300">Category</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
-            >
+            <label className="block text-xs font-medium text-zinc-600">Category</label>
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className={inputClass}>
               <option value="concert">Concert</option>
               <option value="conference">Conference</option>
               <option value="sports">Sports</option>
@@ -96,40 +95,40 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-300">Event Name</label>
+            <label className="block text-xs font-medium text-zinc-600">Event Name</label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-300">Venue</label>
+            <label className="block text-xs font-medium text-zinc-600">Venue</label>
             <input
               type="text"
               required
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-300">Date & Time</label>
+            <label className="block text-xs font-medium text-zinc-600">Date & Time</label>
             <input
               type="datetime-local"
               required
               value={dateTime}
               onChange={(e) => setDateTime(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300">Ticket Price (₹)</label>
+            <label className="block text-xs font-medium text-zinc-600">Ticket Price (₹)</label>
             <input
               type="number"
               min={0}
@@ -137,12 +136,12 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
               required
               value={ticketPrice}
               onChange={(e) => setTicketPrice(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300">Seats Available</label>
+            <label className="block text-xs font-medium text-zinc-600">Seats Available</label>
             <input
               type="number"
               min={0}
@@ -150,12 +149,12 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
               required
               value={seatsAvailable}
               onChange={(e) => setSeatsAvailable(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           {error && (
-            <p className="sm:col-span-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
+            <p className="sm:col-span-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
               {error}
             </p>
           )}
@@ -164,14 +163,14 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800"
+              className="rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+              className="rounded-xl bg-[#F84464] px-5 py-2 text-sm font-semibold text-white hover:bg-[#e13454] disabled:opacity-50"
             >
               {submitting ? 'Saving...' : initialEvent ? 'Save Changes' : 'Create Event'}
             </button>
