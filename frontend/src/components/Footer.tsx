@@ -153,13 +153,10 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Copyright */}
-          <div className="space-y-1 pt-2 text-center text-[11px] text-zinc-400">
-            <p>Copyright 2026 © Avenue Entertainment Pvt. Ltd. All Rights Reserved.</p>
-            <p className="text-zinc-500">
-              Life happens out there. Book concerts, theatre, sports, and conferences seamlessly on Avenue.
-            </p>
-          </div>
+          {/* Tagline Note */}
+          <p className="pt-2 text-center text-[11px] text-zinc-500">
+            Life happens out there. Book concerts, theatre, sports, and conferences seamlessly on Avenue.
+          </p>
         </div>
       </div>
     </footer>
