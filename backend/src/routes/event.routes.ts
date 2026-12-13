@@ -1,6 +1,7 @@
 import { Router, RequestHandler } from 'express';
 import { z } from 'zod';
 import { EventController } from '../controllers/event.controller';
+import { BookingController } from '../controllers/booking.controller';
 import { validateBody } from '../middleware/validate.middleware';
 import { requireAdmin } from '../middleware/auth.middleware';
 
@@ -23,8 +24,13 @@ const addSeatsSchema = z.object({
   seats: z.number().int('Seats must be a whole number').min(1, 'Seats must be at least 1'),
 });
 
+const bookTicketsSchema = z.object({
+  tickets: z.number().int('Ticket count must be a whole number').min(1, 'Ticket count must be at least 1'),
+});
+
 export function createEventRouter(
   controller: EventController,
+  bookingController: BookingController,
   authMiddleware: RequestHandler,
 ): Router {
   const router = Router();
@@ -37,6 +43,7 @@ export function createEventRouter(
   router.put('/:id', requireAdmin, validateBody(updateEventSchema), controller.update);
   router.delete('/:id', requireAdmin, controller.delete);
   router.post('/:id/add-seats', requireAdmin, validateBody(addSeatsSchema), controller.addSeats);
+  router.post('/:id/book', validateBody(bookTicketsSchema), bookingController.book);
 
   return router;
 }

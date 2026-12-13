@@ -8,6 +8,9 @@ import { createAuthRouter } from './routes/auth.routes';
 import { EventService } from './services/event.service';
 import { EventController } from './controllers/event.controller';
 import { createEventRouter } from './routes/event.routes';
+import { BookingService } from './services/booking.service';
+import { BookingController } from './controllers/booking.controller';
+import { createBookingRouter } from './routes/booking.routes';
 import { authenticate } from './middleware/auth.middleware';
 import { errorHandler } from './middleware/error.middleware';
 
@@ -44,7 +47,12 @@ export function createApp(deps: AppDependencies): Express {
 
   const eventService = new EventService(deps.eventRepo);
   const eventController = new EventController(eventService);
-  app.use('/api/events', createEventRouter(eventController, authMiddleware));
+
+  const bookingService = new BookingService(deps.bookingRepo);
+  const bookingController = new BookingController(bookingService);
+
+  app.use('/api/events', createEventRouter(eventController, bookingController, authMiddleware));
+  app.use('/api/bookings', createBookingRouter(bookingController, authMiddleware));
 
   app.use(errorHandler);
 
