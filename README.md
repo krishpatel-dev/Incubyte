@@ -2,14 +2,25 @@
 
 A full-stack Event Ticket Booking System built with **Node.js, TypeScript, Express, Prisma, PostgreSQL, React, and Tailwind CSS**, engineered using **Test-Driven Development (Red → Green → Refactor)** and **SOLID** principles.
 
+---
+
+## Features
+
+- **Cinematic Authentication**: JWT Bearer authentication with `USER` and `ADMIN` roles, split-screen login with an infinite 60fps CSS live-event hero, and a logout confirmation modal.
+- **Event Discovery & Search**: Auto-swiping horizontal Featured Experiences carousel, 50 real 2026 events across concerts, theatre/comedy, sports, and conferences, sticky category filter pills, and expandable filters (venue, date range, price range).
+- **Concurrency-Safe Ticket Booking**: Atomic PostgreSQL transactions (`prisma.$transaction`) with conditional seat decrements (`seatsAvailable >= tickets`), `totalPrice` snapshot at booking time, and disabled booking states for sold-out or past events.
+- **My Bookings & Cancellation**: Ticket-stub booking history with owner-only pre-event cancellation and atomic seat restoration.
+- **Admin Controls**: Role-guarded UI and API endpoints to create, edit, delete events (with unique `eventCode` enforcement) and add seats.
+
+---
+
 ## Architecture & Tech Stack
 
 - **Backend (`backend/`)**: Node.js + TypeScript + Express + Prisma ORM + PostgreSQL
   - **Layered SOLID Design**: `Routes → Controllers → Services → Repositories` with interface-based Dependency Inversion (`IUserRepository`, `IEventRepository`, `IBookingRepository`).
-  - **Concurrency-Safe Bookings**: Ticket booking and cancellation execute inside PostgreSQL ACID transactions (`prisma.$transaction`) with conditional atomic updates (`seatsAvailable >= tickets`) to prevent overbooking and double-cancellation.
-  - **Security & Validation**: JWT Bearer authentication, bcrypt password hashing, role-based access control (`USER` / `ADMIN`), Helmet, CORS, and Zod schema validation.
+  - **Security & Validation**: `bcryptjs` password hashing, `jsonwebtoken`, Helmet, CORS, and Zod schema validation.
 - **Frontend (`frontend/`)**: React 19 + TypeScript + Vite + Tailwind CSS + React Router + Lucide Icons
-- **CI/CD**: GitHub Actions (`.github/workflows/ci.yml`) running typecheck, ESLint, Vitest suites, and production build with a PostgreSQL 16 service container.
+- **CI/CD**: GitHub Actions (`.github/workflows/ci.yml`) running typecheck, ESLint, Vitest suites, and production builds with a PostgreSQL 16 service container.
 
 ---
 
@@ -27,11 +38,11 @@ docker compose up -d postgres
 ### 2. Backend Setup
 ```bash
 cd backend
-cp ../.env.example .env   # Adjust DATABASE_URL / JWT_SECRET if needed
+cp ../.env.example .env   # Uses port 5434 by default to avoid local Postgres conflicts
 npm install
 npx prisma generate
 npx prisma migrate dev --name init
-npm run prisma:seed       # Seeds admin@stagepass.dev / Admin@123 + sample events
+npm run prisma:seed       # Seeds admin@stagepass.dev / Admin@123 + 50 real 2026 events
 npm run dev               # Runs API on http://localhost:4000
 ```
 
@@ -47,12 +58,12 @@ npm run dev               # Runs SPA on http://localhost:5173
 ## Running Tests
 
 ```bash
-# Backend unit & route tests + coverage
+# Backend unit & route tests + coverage (36 tests)
 cd backend
 npm test
 npm run test:coverage
 
-# Frontend component tests
+# Frontend component tests (7 tests)
 cd frontend
 npm test
 ```
@@ -84,7 +95,7 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test breakdown and coverage 
 
 ## Deploying to Vercel
 
-This monorepo is ready for two separate Vercel projects (Frontend SPA + Backend Serverless API) backed by a managed PostgreSQL database (e.g. Neon or Supabase):
+This monorepo is configured for two separate Vercel projects (Frontend SPA + Backend Serverless API) backed by a managed PostgreSQL database (e.g., Neon or Supabase):
 
 1. **Backend (`backend/` root directory on Vercel)**:
    - Set environment variables: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CORS_ORIGIN=https://<your-frontend>.vercel.app`.
@@ -97,20 +108,35 @@ This monorepo is ready for two separate Vercel projects (Frontend SPA + Backend 
 
 ## Screenshots
 
-> Add screenshots of the running application (Login, Events Dashboard, Booking Modal, My Bookings, Admin Controls) in `docs/screenshots/` once PostgreSQL is started locally.
+Save your screenshots in [`docs/screenshots/`](./docs/screenshots/) using the filenames below and they will render automatically:
+
+### 1. Login Page (Cinematic Live-Event Hero)
+![Avenue Login Page](./docs/screenshots/01-login.png)
+
+### 2. Events Dashboard & Featured Carousel
+![Avenue Events Dashboard](./docs/screenshots/02-dashboard.png)
+
+### 3. Ticket Booking Modal
+![Avenue Booking Modal](./docs/screenshots/03-booking-modal.png)
+
+### 4. My Bookings & Cancellation
+![Avenue My Bookings](./docs/screenshots/04-my-bookings.png)
+
+### 5. Admin Event Management
+![Avenue Admin Controls](./docs/screenshots/05-admin-controls.png)
 
 ---
 
 ## My AI Usage
 
 ### Tools Used
-- **Google Antigravity (Gemini)**: Used as an AI pair programmer throughout planning, TDD test authoring, backend/frontend implementation, and debugging.
+- **Google Antigravity (Gemini)**: Used as an AI pair programmer throughout planning, TDD test authoring, backend/frontend implementation, UI refinement, and debugging.
 
 ### How I Used AI
 1. **Requirements Analysis & Architecture Planning**: Reviewed the assessment specification and FAQ together to design the PostgreSQL schema, SOLID layered architecture, and Red-Green-Refactor execution plan.
 2. **Test-Driven Development (TDD)**: Generated initial failing unit and route test suites (`[RED]`) for Auth, Events, and Bookings business rules before writing implementation code (`[GREEN]`).
 3. **Concurrency & Transaction Design**: Collaborated on Prisma `$transaction` + conditional `updateMany` logic to prevent race-condition overbooking and double-cancellations.
-4. **Frontend UI & Component Tests**: Built the React + Tailwind CSS SPA and React Testing Library component tests, catching and fixing a controlled number-input UX edge case during test verification.
+4. **Frontend UI, Branding & Component Tests**: Built the React + Tailwind CSS SPA, Avenue logo and cinematic login hero, auto-swiping carousel, and React Testing Library component tests, catching and fixing a controlled number-input UX edge case during verification.
 
 ### Reflection
 Using AI accelerated boilerplate scaffolding (Prisma schema, Zod validation, Tailwind layouts, and test harnesses) while keeping focus on domain invariants, clean interfaces, and strict Red-Green-Refactor commit discipline. Every generated module was verified via TypeScript strict mode, ESLint, and automated tests.
